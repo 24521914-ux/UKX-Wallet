@@ -1,0 +1,191 @@
+.layout{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+}
+
+.newspaper-title{
+    text-align: left;
+    color: var(--paper-text);
+    font-family: "JetBrains Mono";
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.newspaper-info-author, .newspaper-info-date, .newspaper-info-tags{
+    color: var(--paper-muted);
+    font-family: "JetBrains Mono";  
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    
+}
+/* Inline meta: author / date / tags on one line */
+.newspaper-meta {
+    display: flex;
+    gap: 42px; /* horizontal gap between author / date / tags */
+    align-items: center;
+    margin-top: 6px; /* small vertical gap from title */
+}
+
+.newspaper-info-tags {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.newspaper-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-family: var(--font-primary);
+}
+/* Keep page content below the fixed navbar. If nav height changes, update --nav-height */
+:root {
+    --nav-height: 88px;
+    /* Approximate footer height used to keep fixed sidebar above the footer.
+       You can tweak this value if your footer is taller/shorter. */
+    --footer-height: 220px;
+    --sidebar-bottom-gap: 20px; /* space between sidebar and footer */
+
+    /* Newspaper color tokens (dark-mode defaults) */
+    --paper-bg: #434C5E;
+    --paper-text: rgba(255,255,255,0.95);
+    --paper-muted: rgba(255,255,255,0.70);
+    --paper-muted-strong: rgba(255,255,255,0.60);
+    --tag-bg: rgba(255,255,255,0.06);
+    --tag-text: rgba(255,255,255,0.85);
+    /* Table of contents / sidebar link tokens */
+    --toc-link-color: rgba(255, 255, 255, 0.85);
+    --toc-hover-bg: rgba(255, 255, 255, 0.06);
+    --toc-active-color: #FFFFFF;
+    --toc-active-bg: rgba(255, 255, 255, 0.08);
+    --toc-active-inset: rgba(87, 83, 83, 0.9);
+}
+
+/* Light theme overrides (adopts pattern used in navigation.css) */
+[data-theme="light"] .newspaper-container,
+[data-theme="light"] .sidebar,
+[data-theme="light"] .page-content,
+[data-theme="light"] #Newspaper {
+    --paper-bg: #e5e9f0;
+    --paper-text: rgba(15, 23, 36, 0.95);
+    --paper-muted: rgba(15, 23, 36, 0.60);
+    --paper-muted-strong: rgba(15, 23, 36, 0.45);
+    --tag-bg: rgba(15, 23, 36, 0.04);
+    --tag-text: rgba(15, 23, 36, 0.85);
+    /* Light mode overrides for TOC/sidebar */
+    --toc-link-color: rgba(15, 23, 36, 0.85);
+    --toc-hover-bg: rgba(15, 23, 36, 0.04);
+    --toc-active-color: rgba(15, 23, 36, 0.95);
+    --toc-active-bg: rgba(15, 23, 36, 0.06);
+    --toc-active-inset: rgba(15, 23, 36, 0.08);
+}
+
+/* Smooth scrolling for in-page anchors */
+html {
+    scroll-behavior: smooth;
+}
+
+.page-content {
+    padding-top: var(--nav-height);
+    padding-left: 46px; /* left gap requested */
+    padding-right: 20px;
+}
+
+/* Ensure headings scroll into view below the fixed navbar */
+#Newspaper h2 {
+    /* Ensure headings scroll into view below the fixed navbar */
+    scroll-margin-top: calc(var(--nav-height) + 12px);
+    /* Small vertical gap to separate h2 from surrounding content for readability */
+    margin-block: 30px;
+}
+
+.newspaper-container {
+    margin-top: 18px; /* space under the infos */
+    min-height: calc(100vh - var(--nav-height) - 108px); /* full height minus navbar and top margin */
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--paper-bg);
+    width: calc(100% - 302px); /* full width minus sidebar and gap */
+    box-sizing: border-box;
+    margin-right: 0px; /* side bar space */
+    grid-column: 1;
+}
+
+.sidebar{
+    width: 282px;
+    position: fixed;
+    right: 20px;
+    top: calc(var(--nav-height) + 40px); /* below navbar and margin */
+    background: var(--paper-bg);
+    border-radius: 18px;
+    padding: 24px;
+    box-sizing: border-box;
+    min-height: 200px;
+
+    max-height: calc(100vh - var(--nav-height) - var(--footer-height) - var(--sidebar-bottom-gap));
+    overflow: auto;
+    z-index: 15;
+    grid-column: 2;
+}
+
+/* Sidebar content styles */
+.sidebar-title {
+    color: var(--paper-muted);
+    font-family: var(--font-primary, "JetBrains Mono");
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.sidebar-toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-toc a {
+    display: block;
+    color: var(--toc-link-color);
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-toc a:hover {
+    background: var(--toc-hover-bg);
+}
+
+.sidebar-toc a.active {
+    color: var(--toc-active-color);
+    font-weight: 600;
+    background: var(--toc-active-bg);
+    box-shadow: inset 2px 0 0 var(--toc-active-inset);
+}
+
+.sidebar .empty-state {
+    color: var(--paper-muted-strong);
+    font-size: 13px;
+    font-family: var(--font-primary, "JetBrains Mono");
+}
+
+@media (max-width: 1099px) {
+  .layout {
+    grid-template-columns: 1fr; /* main takes all columns */
+  }
+  #sidebar { display: none; }     /* remove from layout */
+  .newspaper-container { grid-column: 1; width: auto;}    /* span full width */
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphJS Test</title>
+    <!-- <script src="../graphjs/graphjs.js" defer></script> -->
+</html>
+
+<body>
+    <div>
+        <canvas id="line-graph-1" width="800" height="400"></canvas>
+    </div>
+    
+    <div>
+        <canvas id="line-graph-2" width="1000" height="500"></canvas>
+    </div>
+
+    <div>
+        <canvas id="bar-graph-1" width="800" height="400"></canvas>
+    </div>
+
+    <div>
+        <canvas id="bar-graph-2" width="1000" height="500"></canvas>
+    </div>
+
+    <script src="../graphjs/line.js" defer></script>
+    <script src="../graphjs/bar.js" defer></script>
+    <script type="module">
+        import { jsonFileParser } from '/modules/json/jsonFileParser.js';
+        import { drawLineGraph } from '/modules/graphjs/line.js';
+        const full_data = await jsonFileParser('/data/data_30_days.json');
+        const parsed = full_data[0];
+        const coindata = parsed?.BTC;
+        const key = Object.keys(coindata);
+        const x = key.map(k => k);
+        const y = key.map(k => coindata[k]);
+        drawLineGraph("line-graph-1", { x, y }, 'rgba(59, 66, 82, 1)', 'rgba(163, 190, 140, 1)', 'rgba(180, 142, 173, 1)');
+        drawLineGraph("line-graph-2", { x, y }, 'rgba(229, 233, 240, 1)', 'rgba(208, 135, 112, 1)', 'rgba(180, 142, 173, 1)');
+
+        const barData = {
+            x: ['Oct-2022', 'Nov-2022', 'Dec-2022', 'Jan-2023', 'Feb-2023', 'Mar-2023', 'Apr-2023'],
+            y: [5, 12, 9, 14, 18, 11, 20]
+        };
+
+        drawBarChart("bar-graph-1", barData, 'rgba(54, 162, 235, 0.8)', 'rgba(75, 192, 192, 0.8)');
+        drawBarChart("bar-graph-2", barData, 'rgba(255, 159, 64, 0.9)', 'rgba(255, 205, 86, 0.9)');
+    </script>
+</body>

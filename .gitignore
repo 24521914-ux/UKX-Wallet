@@ -1,0 +1,50 @@
+# GitHub Copilot instructions (local only)
+.github/
+!.github/workflows/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Node modules (if added later)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Backups
+backups/
+*.backup
+
+
+# python virtual enviroment
+.venv/
+venv/
+
+# Environment files
+# env.js
+
+# markdown
+
+md/*
+
+# Exclude playwright test artifacts
+test-results/

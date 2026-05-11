@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKX - News</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Barlow:wght@400;500;600&family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="/favicon/favicon.ico">
+</head>
+<body>
+    <div class="news-page">
+        <!-- Navigation Bar Component -->
+        <div id="navbar-placeholder"></div>
+
+        <!-- News Header -->
+        <section class="news-header">
+            <div class="news-header-container">
+                <h1 class="news-header-title">News Letter</h1>
+                <!-- <div class="news-header-meta">
+                    <span class="news-meta-item">Home</span>
+                    <span class="news-meta-separator">></span>
+                    <span class="news-meta-item">Newspaper</span>
+                    <span class="news-meta-separator">></span>
+                    <span class="news-meta-item news-meta-active">Nov 10 > 2024</span> -->
+                <!-- </div> -->
+            </div>
+        </section>
+
+        <!-- Search & Tag Filters -->
+        <section class="news-controls">
+            <div class="news-controls-row">
+                <label for="news-search" class="news-search-label">Search articles</label>
+                <div class="news-controls-search">
+                    <input id="news-search" class="news-search-input" type="search" placeholder="Search by title, author or tag..." />
+                </div>
+                <div class="news-controls-actions">
+                    <div class="items-per-page-control">
+                        <label for="items-per-page" class="items-per-page-label">Items per page:</label>
+                        <select id="items-per-page" class="items-per-page-select" aria-label="Items per page">
+                            <option value="13">13</option>
+                            <option value="25">25</option>
+                            <option value="37">37</option>
+                            <option value="49">49</option>
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+                    <button id="clear-filters" class="btn-clear-filters" type="button">Clear</button>
+                </div>
+            </div>
+
+            <div id="tag-filters" class="tag-filters">
+                <!-- Tag buttons rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Featured News (rendered by JS) -->
+        <section class="news-featured" id="news-featured" aria-label="Featured article">
+            <!-- populated by JS -->
+        </section>
+
+        <!-- News Grid (rendered by JS) -->
+        <section class="news-grid-section">
+            <div class="news-grid" id="news-list">
+                <!-- populated by JS -->
+            </div>
+            <div id="no-results" style="display:none; padding:32px; text-align:center; color:var(--color-text-secondary);">No articles found.</div>
+        </section>
+
+        <!-- Bottom (related / additional) - optional rendered area -->
+        <section class="news-bottom-section" id="news-bottom" style="display:none;">
+            <div class="news-bottom-grid">
+                <!-- optional additional articles populated by JS -->
+            </div>
+        </section>
+
+        <!-- Footer Component -->
+        <div id="footer-placeholder"></div>
+    </div>
+     <div>
+    <!-- Chat Bubble -->
+    <div id="chat-button">
+        <img style="width: 55px; height: 55px; border-radius: 50%;" src="/assets/ukx-assistant.png" alt="AI assistant Icon" />
+    </div>
+    
+    <!-- Chat Popup -->
+    <div id="chat-popup" class="hidden">
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <div class="chat-header-actions">
+                <button id="clear-chat" type="button" title="Start a new chat" aria-label="Start a new chat session">
+                    <img src="/assets/toggleAnswer_light.svg" alt="" class="chat-icon">
+                </button>
+                <button id="close-chat" type="button" aria-label="Close chat">&times;</button>
+            </div>
+        </div>
+    
+        <div class="chat-body" id="chat-body">
+            <div class="bot-message">Hello! How can I help you today?</div>
+        </div>
+    
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button id="send-btn" type="button">➤</button>
+        </div>
+    </div>
+    </div>
+    
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/chat.js" defer></script>
+    <script type="module" src="../js/news.js"></script>
+</body>
+</html>

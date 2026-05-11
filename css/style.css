@@ -1,0 +1,82 @@
+/* ========================================
+   UKX Crypto Wallet - Main Stylesheet
+   Modular CSS Architecture
+   ======================================== */
+
+/*
+ * This file imports all CSS modules in the correct order.
+ * Order matters: Base styles first, then components, 
+ * then page-specific styles, and responsive last.
+ */
+
+/* 1. Base Styles - Reset, Variables, Theme */
+@import url('base.css');
+
+/* 2. Navigation - Header, Logo, Menu, Mobile Nav */
+@import url('navigation.css');
+
+/* 3. Reusable Components - Buttons, Icons, Cards */
+@import url('components.css');
+
+/* 4. Landing Page - Hero, Features, FAQ, CTA */
+@import url('landing.css');
+
+/* 5. Footer - Footer Section, Social, Contact */
+@import url('footer.css');
+
+/* 6. Dashboard - Wallet, Portfolio, Balances, Transactions */
+@import url('dashboard.css');
+
+/* 6b. Coin Details - Individual asset view */
+@import url('coin-details.css');
+
+/* 7. Trade - Buy/Sell Crypto Interface */
+@import url('trade.css');
+
+/* 8. Authentication - Login & Signup Pages */
+@import url('auth.css');
+
+/* 9. News & Articles - News Page, Article Page */
+@import url('news.css');
+
+/* 10. Responsive Design - All Media Queries */
+@import url('responsive.css');
+
+/* 11. Newspaper Template - Specific Styles */
+@import url('newspaper_template.css');
+
+/* 12. Skeleton Loading - Skeleton Screen Styles */
+@import url('skeleton.css');
+
+/* 13. Chat Popup - AI Assistant Chat Interface */
+@import url('chat-popup.css');
+
+/* 14. Trading Simulator - Trading Practice Interface */
+@import url('trading-simulator.css');
+
+/* 15. Markets Page - Market Overview, Hot Crypto, Market Table */
+@import url('markets.css');
+
+/* 16. Admin Panel - Admin Dashboard, User Management */
+@import url('admin-panel.css');
+
+
+/* ========================================
+   Module Organization Summary:
+   
+   base.css          - CSS reset, variables, themes, base HTML
+   navigation.css    - Navbar, logo, menu, hamburger, mobile nav
+   components.css    - Buttons, icons, cards, shared components
+   landing.css       - Landing page sections (hero, features, FAQ, CTA)
+   footer.css        - Footer section, social links, contact
+   dashboard.css     - Wallet dashboard, portfolio, balances, transactions
+   auth.css          - Login and signup pages, forms
+   news.css          - News page, article page, related content
+   responsive.css    - All media queries for mobile responsiveness
+   coin-details.css  - Individual coin/asset detail page styles
+   trade.css         - Trade page, buy/sell crypto interface
+   newspaper_template.css - Styles for newspaper-themed templates
+   skeleton.css     - Skeleton screen styles for loading states
+   chat-popup.css    - AI assistant popup styles and animations
+   admin-panel.css   - Admin dashboard, user management styles
+   ======================================== */

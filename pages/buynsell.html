@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>UKX - Trade Crypto</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Barlow:wght@400;500;600&family=Inter:wght@700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+    <link rel="shortcut icon" href="/favicon/favicon.ico">
+</head>
+<body>
+    <!-- Trade Page -->
+    <div class="trade-page">
+        <!-- Navigation Bar Component -->
+        <div id="navbar-placeholder"></div>
+
+        <!-- Trade Content -->
+        <main class="trade-main">
+            <div class="trade-container">
+                <!-- Left Content -->
+                <div class="trade-hero">
+                    <h1 class="trade-title">Buy crypto in a few steps</h1>
+                    <p class="trade-subtitle">Bitcoin, Ethereum, Tether, Solana, and more popular crypto</p>
+                </div>
+
+                <!-- Trade Card -->
+                <div class="trade-card">
+                    <!-- Tab Switch -->
+                    <div class="trade-tabs">
+                        <button class="trade-tab active" data-tab="buy">Buy</button>
+                        <button class="trade-tab" data-tab="sell">Sell</button>
+                    </div>
+
+                    <!-- Buy Form -->
+                    <div class="trade-form" id="buyForm">
+                        <!-- Input 1: You'll pay (Buy) / You'll sell (Sell) -->
+                        <div class="trade-input-group">
+                            <label class="trade-label" id="input1Label">You'll pay</label>
+                            <div class="trade-input-wrapper">
+                                <input type="number" class="trade-input" id="payAmount" placeholder="0.00" step="0.01" min="0">
+                                <div class="currency-selector">
+                                    <div class="currency-icon"></div>
+                                    <span class="currency-code" id="payCurrency">VND</span>
+                                    <svg class="currency-arrow" width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                        <path d="M0 0L5 5L10 0H0Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input 2: You'll receive -->
+                        <div class="trade-input-group">
+                            <label class="trade-label">You'll receive</label>
+                            <div class="trade-input-wrapper">
+                                <input type="number" class="trade-input" id="receiveAmount" placeholder="0.00" step="0.000001" min="0">
+                                <div class="currency-selector">
+                                    <div class="currency-icon"></div>
+                                    <span class="currency-code" id="receiveCurrency">BTC</span>
+                                    <svg class="currency-arrow" width="10" height="5" viewBox="0 0 10 5" fill="none">
+                                        <path d="M0 0L5 5L10 0H0Z" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exchange Rate -->
+                        <p class="exchange-rate">36 TH = 18 ND</p>
+
+                        <!-- Submit Button -->
+                        <button class="trade-submit-btn" id="tradeSubmitBtn">Log in to buy</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="footer-placeholder"></div>
+     <div>
+    <!-- Chat Bubble -->
+    <div id="chat-button">
+        <img style="width: 55px; height: 55px; border-radius: 50%;" src="/assets/ukx-assistant.png" alt="AI assistant Icon" />
+    </div>
+    
+    <!-- Chat Popup -->
+    <div id="chat-popup" class="hidden">
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <div class="chat-header-actions">
+                <button id="clear-chat" type="button" title="Start a new chat" aria-label="Start a new chat session">
+                    <img src="/assets/toggleAnswer_light.svg" alt="" class="chat-icon">
+                </button>
+                <button id="close-chat" type="button" aria-label="Close chat">&times;</button>
+            </div>
+        </div>
+    
+        <div class="chat-body" id="chat-body">
+            <div class="bot-message">Hello! How can I help you today?</div>
+        </div>
+    
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button id="send-btn" type="button">➤</button>
+        </div>
+    </div>
+    </div>
+
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/chat.js" defer></script>
+    <script src="/js/buynsell.js" defer>
+        
+    </script>
+</body>
+</html>
